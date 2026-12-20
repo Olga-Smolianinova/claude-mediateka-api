@@ -25,7 +25,7 @@ A person or a tool can learn every endpoint of the API from one description, wit
 
 - A request to `/docs` or `/docs/openapi.yaml` with an expired or unknown session cookie gets the same response as a request without a cookie.
 - `GET /docs/` with a trailing slash returns the same page as `GET /docs`.
-- Any other path under `/docs/`, such as `/docs/unknown`, returns 404 with `{ "message": "Route not found" }`, like any other unknown route.
+- `GET /docs/swagger-ui.css` and `GET /docs/swagger-ui-bundle.js` return the files the page needs. Any other path under `/docs/`, such as `/docs/unknown`, returns 404 with `{ "message": "Route not found" }`, like any other unknown route.
 
 ## Out of scope
 

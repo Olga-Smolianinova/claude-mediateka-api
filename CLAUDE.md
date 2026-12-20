@@ -29,6 +29,7 @@ Run all three before you report a change:
 
 ## Traps
 
+- When you add or change an endpoint, update `docs/openapi.yaml` in the same change. Nothing checks that they match.
 - Every media query filters by `userId` (`where: { id, userId }`). Another user's item returns 404, never 403.
 - Imports use `.ts` extensions. `erasableSyntaxOnly` forbids TS `enum`, `namespace` and parameter properties.
 - `generated/prisma` is gitignored. After a schema change, run `npx prisma generate`, or the typecheck fails on missing imports.
