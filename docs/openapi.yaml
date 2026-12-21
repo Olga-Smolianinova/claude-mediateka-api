@@ -114,8 +114,8 @@ paths:
       tags: [media]
       summary: List media items
       description: |
-        Returns a page of the current user's items, newest first. Unknown
-        query parameters are ignored.
+        Returns a page of the current user's items. Without `sort`, the
+        newest items come first. Unknown query parameters are ignored.
       security:
         - sessionCookie: []
       parameters:
@@ -123,6 +123,19 @@ paths:
           in: query
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Sort by rating: `rating_desc` puts the highest rating first,
+            `rating_asc` the lowest. In both directions, items without a
+            rating come after all rated items. Items with the same rating,
+            and the items without a rating, are ordered newest first. The
+            sort does not change which items the list holds or the totals.
+            An unknown or empty value, or `sort` sent more than once, returns
+            400.
+          schema:
+            type: string
+            enum: [rating_desc, rating_asc]
         - name: page
           in: query
           schema:
