@@ -12,7 +12,7 @@ Each user is one person who keeps a personal list of books, movies, series and g
 
 - Account: register with email and password, log in, log out, get the current user. A session cookie keeps the user logged in.
 - Media items: create, read, update and delete items in the user's own list.
-- List: paginated list of the user's items, filterable by status, newest first.
+- List: paginated list of the user's items, filterable by status and type, sorted newest first or by rating.
 
 ## Business rules
 
@@ -45,7 +45,11 @@ Each user is one person who keeps a personal list of books, movies, series and g
 
 ### List
 
-- Sorted by creation time, newest first.
+- Filters: `status` and `type`, one value each. Both filters can be used together.
+- Default order: by creation time, newest first.
+- Rating sort: `sort=rating_desc` (highest first) or `sort=rating_asc` (lowest first). Items without a rating come last in both directions. Items with the same rating, and items without a rating, are ordered newest first.
+- An unknown or empty value of `status`, `type` or `sort`, or one of these parameters sent more than once, returns 400.
+- Unknown query parameters are ignored.
 - Page size: 1-100, default 20.
 
 ## Open questions
@@ -54,5 +58,5 @@ Each user is one person who keeps a personal list of books, movies, series and g
 - Removing a rating: can a completed item have its rating removed while it stays completed?
 - Completion date: can the client set the completion date, for example a past date?
 - Changing type: can a user change the type of an existing item?
-- List features: filter by type, search by title, other sort orders, rejecting unknown query parameters?
+- List features: search by title, sort orders other than by rating, filtering by several types at once, rejecting unknown query parameters?
 - Sessions: how many sessions per user, a limit on login attempts, should logout require a valid session?
