@@ -11,11 +11,12 @@ REST API for a personal list of books, movies, series and games. Express 5, Pris
 
 ## Checks
 
-Run all three before you report a change:
+Run all four before you report a change:
 
 - `npm run lint`
 - `npm run typecheck`
 - `npm run format:check` (Prettier also checks Markdown, including this file)
+- `npm test` (deletes and recreates only the test database `test.db`; `dev.db` is not touched)
 
 ## Reuse before you write new code
 
@@ -36,5 +37,5 @@ Run all three before you report a change:
 - `generated/prisma` is gitignored. After a schema change, run `npx prisma generate`, or the typecheck fails on missing imports.
 - Request bodies use `z.strictObject`, so unknown fields return 400. The list query uses `z.object` and ignores unknown params.
 - Express 5 forwards errors from async handlers. Controllers have no try/catch.
-- `npm test` deletes and recreates `test.db`. `npm run db:reset` wipes `dev.db` with `--force`. Ask the user before you run either one.
+- `npm run db:reset` wipes `dev.db` with `--force`. Ask the user before you run it. `npm test` touches only `test.db`, so you can run it without asking.
 - The DB has no CHECK constraints. The rating range and the status/rating/`completedAt` link exist only in Zod and `applyCompletionRule`.
