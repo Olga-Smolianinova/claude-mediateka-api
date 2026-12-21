@@ -119,6 +119,17 @@ paths:
       security:
         - sessionCookie: []
       parameters:
+        - name: type
+          in: query
+          description: |
+            Return only the items of this type. Without `type`, the list
+            holds items of all types. The value is case-sensitive. `type`
+            works together with `status` and `sort`, and `totalItems` and
+            `totalPages` count only the matching items. An unknown or empty
+            value, a value with spaces around it, or `type` sent more than
+            once, returns 400.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           schema:
